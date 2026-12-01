@@ -63,12 +63,22 @@ jobs:
           read -ra args <<< "$PYTEST_ARGS"
           uv run coverage run --source=. -m pytest "${args[@]}"
 
+      # The Coveralls reporter can't read coverage.py's .coverage database, and
+      # reports "Nothing to report" when given one.
+      - name: Write an lcov report
+        if: steps.cache-coverage.outputs.cache-hit != 'true'
+        run: uv run coverage lcov -o coverage.lcov
+
+      # The action has no separate repo-token input. Its github-token input
+      # takes the repo token, and falls back to the job token when the caller
+      # passes none.
       - name: Upload coverage to Coveralls
         if: steps.cache-coverage.outputs.cache-hit != 'true'
         uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
         with:
-          github-token: ${{ github.token }}
-          repo-token: ${{ secrets.COVERALLS_REPO_TOKEN }}
+          github-token: ${{ secrets.COVERALLS_REPO_TOKEN || github.token }}
+          file: coverage.lcov
+          format: lcov
 
       - name: Record the upload
         if: steps.cache-coverage.outputs.cache-hit != 'true'
