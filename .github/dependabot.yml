@@ -1,6 +1,7 @@
 version: 2
 updates:
   # Covers the workflows and the composite actions under .github/actions.
+  # The group puts every update into one PR per week.
   - package-ecosystem: github-actions
     directories:
       - /
@@ -9,3 +10,6 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
