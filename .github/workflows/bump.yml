@@ -1,0 +1,31 @@
+name: Bump
+
+# A Major, Minor or Patch label on a PR sets VERSION on the PR's own branch to
+# main's version plus that label, straight away. Removing the label resets it.
+# The bump commit is pushed with GITHUB_TOKEN, so its CI run waits for
+# approval. This is a separate workflow so label events never start ci.yml.
+# Merging releases the new VERSION through ci.yml's release job.
+on:
+  pull_request:
+    types: [opened, reopened, labeled, unlabeled, synchronize]
+
+concurrency:
+  group: bump-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # pushes the bump commit to the PR branch
+      issues: write # bump-by-label creates the Major, Minor and Patch labels when missing
+    steps:
+      - name: Bump by label
+        uses: HEROgold/bump-by-label@69f8e8ff8c4392434ce1cbfcdc95b9ddf0426b9e # v5.1.0
+        with:
+          mode: branch
+          command: semver-bump.sh VERSION ''
+          validate: cat VERSION
