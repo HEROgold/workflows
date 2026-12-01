@@ -12,7 +12,7 @@ All of them trigger on `workflow_call` only. Each file's header comment lists it
 | `lint.yml` | One matrix job per tool, from a JSON list of `{"tool", "args"}` |
 | `public-api.yml` | mypy, pyright, pyrefly, ty and zuban against the public API. Blocking or not, per caller |
 | `gitleaks.yml` | Secret scan over the full history |
-| `workflow-lint.yml` | zizmor and actionlint |
+| `workflow-lint.yml` | zizmor, actionlint, and a check that every job sets `timeout-minutes` |
 | `coverage.yml` | Coverage upload to Coveralls |
 | `docs.yml`, `docs-publish.yml` | Docs build, PR previews and the gh-pages publish |
 | `docker-lint.yml` | hadolint and droast |

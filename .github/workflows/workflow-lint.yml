@@ -1,7 +1,8 @@
 name: Workflow lint
 
-# Called by a project's CI workflow. Runs zizmor and actionlint on the
-# workflows of the calling repository. It takes no inputs.
+# Called by a project's CI workflow. Runs zizmor, actionlint and a
+# timeout-minutes check on the workflows of the calling repository. It takes
+# no inputs.
 on:
   workflow_call:
 
@@ -38,3 +39,29 @@ jobs:
 
       - name: Run actionlint
         run: ./actionlint -color
+
+  # A job without timeout-minutes runs up to GitHub's 6-hour default when it
+  # hangs. Jobs that call a reusable workflow have no runs-on and can't set a
+  # timeout, so the check skips them.
+  job-timeouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Require timeout-minutes on every job
+        run: |
+          status=0
+          shopt -s nullglob
+          for f in .github/workflows/*.yml .github/workflows/*.yaml; do
+            missing=$(yq '.jobs // {} | to_entries | .[] | select(.value["runs-on"] != null and .value["timeout-minutes"] == null) | .key' "$f")
+            for job in $missing; do
+              echo "::error file=$f::job '$job' has no timeout-minutes"
+              status=1
+            done
+          done
+          exit "$status"
