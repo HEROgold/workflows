@@ -40,3 +40,5 @@ jobs:
 ## Releases
 
 Each release is an immutable GitHub release, `vX.Y.Z`. The plain tags `vX` and `vX.Y` move to the latest release.
+
+To release, label the PR `Major`, `Minor` or `Patch`. `bump.yml` sets `VERSION` on the PR's branch to main's version plus the label, and merging the PR releases it.
