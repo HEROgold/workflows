@@ -24,7 +24,7 @@ jobs:
       issues: write # bump-by-label creates the Major, Minor and Patch labels when missing
     steps:
       - name: Bump by label
-        uses: HEROgold/bump-by-label@69f8e8ff8c4392434ce1cbfcdc95b9ddf0426b9e # v5.1.0
+        uses: HEROgold/bump-by-label@7273ddd105ed4a9a3de40c08db689099f2133d0e # v5.1.1
         with:
           mode: branch
           command: semver-bump.sh VERSION ''
