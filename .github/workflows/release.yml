@@ -76,7 +76,7 @@ jobs:
       # version-command is usually `uv version --short`, and the runner image
       # has no uv. Repos with another version source can ignore it.
       - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
 
@@ -128,7 +128,7 @@ jobs:
 
       - name: Create the Sentry release
         if: inputs.sentry && steps.release.outputs.released == 'true'
-        uses: getsentry/action-release@2e505a70ff06dac263413242aa3617fec90134e5 # v3.9.1
+        uses: getsentry/action-release@83a53cd388fe80bdcb17f99958e3639774b6df01 # v3.9.2
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
